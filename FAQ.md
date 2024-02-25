@@ -1,7 +1,9 @@
 ### FAQ:
 
 ### retronvim doesn't work with `scoop install vscode` or portable version
-  * you need to change `vscode-neovim.neovimInitVimPaths.win32` to work (whichkey entries has hardcoded paths).
+  * create a symbolic link `ln -s "$HOME/scoop/apps/vscode/current/data/extensions" "$HOME/.vscode"`
+
+    since `vscode-neovim.neovimInitVimPaths.win32` and whichkey's entries has hardcoded paths.
 
     recommended way to install vscode:
 
