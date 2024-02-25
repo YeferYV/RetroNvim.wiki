@@ -1420,7 +1420,7 @@ return {
 
 ## Astronvim:
 
-  * `git clone https://github.com/AstroNvim/AstroNvim ~/.config/astronvim`
+  * `git clone --depth=1 https://github.com/AstroNvim/AstroNvim ~/.config/astronvim`
     
     copy `retronvim.lua` in `~/.config/astronvim/lua/user/plugins/retronvim.lua`
     
@@ -1428,7 +1428,7 @@ return {
 
 ## Lazyvim:
 
-  * `git clone https://github.com/LazyVim/starter ~/.config/lazyvim`
+  * `git clone --depth=1 https://github.com/LazyVim/starter ~/.config/lazyvim`
 
     copy `retronvim.lua` in `~/.config/lazyvim/lua/plugins/retronvim.lua`
 
@@ -1436,7 +1436,7 @@ return {
 
 ## Lunarvim
 
-  * `git clone https://github.com/Lunarvim/Lunarvim ~/.config/lunarvim`
+  * `git clone --depth=1 https://github.com/Lunarvim/Lunarvim ~/.config/lunarvim`
 
     copy the `return {}` content of `retronvim.lua` in `~/.config/lunarvim/config.lua` inside `lvim.plugins = {}`
 
@@ -1444,8 +1444,29 @@ return {
 
 ## NvChad:
 
-  * `git clone https://github.com/NvChad/NvChad ~/.config/nvchad`
+  * `git clone --depth=1 https://github.com/NvChad/NvChad ~/.config/nvchad`
 
     replace `~/.config/nvchad/lua/custom/plugins.lua` with `retronvim.lua`
 
     then open with `NVIM_APPNAME=nvchad nvim`
+
+## SixelRice:
+
+  * `git clone --depth=1 https://github.com/YeferYV/sixelrice ~/.config/sixelrice`
+
+    SixelRice already has all the retronvim text objects + my own extended configs and is based on [lazyvim](https://github.com/LazyVim/LazyVim)
+
+    then open with `NVIM_APPNAME=sixelrice nvim`
+
+## ArchRice:
+
+  * `git clone --depth=1 https://github.com/YeferYV/archrice ~/.config/archrice`
+
+    `ln -s ~/.config/archrice/.config/nvim/lua ~/.config/archrice/lua`
+
+    `ln -s ~/.config/archrice/.config/nvim/init.lua ~/.config/archrice/init.lua`
+    
+    ArchRice already has all the retronvim text objects + my own extended configs and is based on [neovim-from-scratch](https://github.com/LunarVim/Neovim-from-scratch)
+
+    then open with `NVIM_APPNAME=archrice nvim`
+
