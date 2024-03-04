@@ -31,9 +31,9 @@
 
     `NVIM_APPNAME=retronvim nvim`
 
-### slow hjkl workaround
+### slow `h`, `j`, `k`, `l` workaround
 
-  * add this to your `keybindings.json`, but won't restore cursor position when moving up and down, neither `<number>h`,`<number>j`,`<number>k`,`<number>l` will be supported 
+  * add this to your `keybindings.json`, but won't restore cursor position when moving up and down, neither `<number>h`,`<number>j`,`<number>k`,`<number>l`, `gh`, `gl`, `gnh`, `gph` will be supported 
 
     ```
     { "key": "h", "command": "cursorLeft", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb)" },
@@ -42,6 +42,17 @@
     { "key": "l", "command": "cursorRight", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb )" }
     ````
 
+### `gl`, `gh`, `gnh`, `gph` not working on Windows10
+
+  * disable `cursorLeft`, `cursorDown`, `cursorUp`, `cursorRight` (which were mapped to `h`, `j`, `k`, `l` for performance on Windows10).
+    add this to your `keybindings.json`
+
+    ```
+    { "key": "h", "command": "cursorLeft", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
+    { "key": "j", "command": "cursorDown", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
+    { "key": "k", "command": "cursorUp", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
+    { "key": "l", "command": "cursorRight", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" }
+    ```
 
 ### additional chrome extensions:
   * [surfingkeys](https://chromewebstore.google.com/detail/surfingkeys/gfbliohnnapiefjpjlpjnehglfpaknnc)
