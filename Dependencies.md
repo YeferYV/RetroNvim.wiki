@@ -1,6 +1,6 @@
 # DEPENDENCIES:
 
-* [neovim](https://github.com/neovim/neovim) (required) (version 0.9)
+* [neovim](https://github.com/neovim/neovim) (required) (version >= 0.9)
 * gcc (required)
 * make (required)
 * git (required)
@@ -20,19 +20,19 @@
 ## Neovim extensions (RetroNvim installs them automatically)
 
 * [vscode-multi-cursor.nvim](https://github.com/vscode-neovim/vscode-multi-cursor.nvim) multicursor with vim modes
-* [flash.nvim](https://github.com/folke/flash.nvim) search with labes
+* [flash.nvim](https://github.com/folke/flash.nvim) search with labels
 * [vim-illuminate](https://github.com/RRethy/vim-illuminate) highlights references
 * [vim-columnmove](https://github.com/machakann/vim-columnmove) move cursor along a column
-* [vim-textobj-user](https://github.com/kana/vim-textobj-user) required by textobj-word-column.vim
 * [textobj-word-column.vim](https://github.com/coderifous/textobj-word-column.vim) make columns of code as word-based
 * [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) required by nvim-treesitter-textobjects
 * [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) Syntax aware text-objects
 * [nvim-various-textobjs](https://github.com/chrisgrieser/nvim-various-textobjs) text objects based on regex
 * [poimandres.nvim](https://github.com/olivercederborg/poimandres.nvim) colorscheme
+* [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) edit/preview git changes (only inside neovim)
 * [mini.nvim](https://github.com/echasnovski/mini.nvim) lua modules used:
     
-    | Module           | Description                              | Overview                              | Details                               |
-    |------------------|------------------------------------------|---------------------------------------|---------------------------------------|
+    | Module           | Description                              | Overview                                                                                 | Details                                                                                  |
+    |------------------|------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
     | mini.ai          | Extend and create `a`/`i` textobjects    | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-ai.md)          | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-ai.txt)          |
     | mini.align       | Align text interactively                 | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-align.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-align.txt)       |
     | mini.bracketed   | Go forward/backward with square brackets | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-bracketed.md)   | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-bracketed.txt)   |
@@ -51,12 +51,6 @@
     | mini.tabline     | Tabline                                  | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-tabline.md)     | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-tabline.txt)     |
     | mini.trailspace  | Trailspace (highlight and remove)        | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-trailspace.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-trailspace.txt)  |
 
-    
-    
-    
-    
-    
-    
 
 ## Windows10 Setup
 
