@@ -33,8 +33,36 @@
 
 ### slow `h`, `j`, `k`, `l` workaround
 
-  * add this to your `keybindings.json`, but won't restore cursor position when moving up and down, neither `<number>h`,`<number>j`,`<number>k`,`<number>l`, `gh`, `gl`, `gnh`, `gph` will be supported
+  * add this to your `keybindings.json`, but won't restore cursor position when moving up and down,
+    neither `<number>h`,`<number>j`,`<number>k`,`<number>l`, `gh`, `gl`, `gnh`, `gph` will be supported,
+    and a extra fake space (e.g. `r<fake space>` will modify `r<end of line>`) is navigable at the end of line,
+    press `<esc>` two or more times if `h`, `j`, `k` and `l` doesn't want to use the vscode arrows keys remaps (e.g. sometimes after flash.nvim),
+    added by default on Windows 10/11
 
+    ```
+    {
+      "key": "h",
+      "command": "cursorLeft",
+      "when": "editorTextFocus && !(neovim.fullMode =~ /^(f|r)/) && neovim.mode != 'insert' && neovim.mode != 'visual'"
+    },
+    {
+      "key": "j",
+      "command": "cursorDown",
+      "when": "editorTextFocus && !(neovim.fullMode =~ /^(f|r)/) && neovim.mode != 'insert' && neovim.mode != 'visual'"
+    },
+    {
+      "key": "k",
+      "command": "cursorUp",
+      "when": "editorTextFocus && !(neovim.fullMode =~ /^(f|r)/) && neovim.mode != 'insert' && neovim.mode != 'visual'"
+    },
+    {
+      "key": "l",
+      "command": "cursorRight",
+      "when": "editorTextFocus && !(neovim.fullMode =~ /^(f|r)/) && neovim.mode != 'insert' && neovim.mode != 'visual'"
+    },
+    ```
+
+    a alternative/old version but doesn't support flash.nvim nor replace mode
     ```
     { "key": "h", "command": "cursorLeft", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb)" },
     { "key": "j", "command": "cursorDown", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb )" },
