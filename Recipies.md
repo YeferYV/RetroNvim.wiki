@@ -1,7 +1,7 @@
 ### change/add whichkey keymaps
 
   * add this to your `settings.json`
-    
+
   ```
   {
     "whichkey.bindingOverrides": [
@@ -33,7 +33,7 @@
 
 ### slow `h`, `j`, `k`, `l` workaround
 
-  * add this to your `keybindings.json`, but won't restore cursor position when moving up and down, neither `<number>h`,`<number>j`,`<number>k`,`<number>l`, `gh`, `gl`, `gnh`, `gph` will be supported 
+  * add this to your `keybindings.json`, but won't restore cursor position when moving up and down, neither `<number>h`,`<number>j`,`<number>k`,`<number>l`, `gh`, `gl`, `gnh`, `gph` will be supported
 
     ```
     { "key": "h", "command": "cursorLeft", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb)" },
@@ -54,13 +54,55 @@
     { "key": "l", "command": "-cursorRight", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" }
     ```
 
+### install conda
+
+  * with scoop using zsh (msys2), see: `https://github.com/conda/conda/issues/9922`
+    `scoop insall mambaforge`
+    then add to your `~/.zshrc`:
+    `eval "$('/c/path/to/miniconda3/Scripts/conda.exe' 'shell.zsh' 'hook' | sed -e 's/"$CONDA_EXE" $_CE_M $_CE_CONDA "$@"/"$CONDA_EXE" $_CE_M $_CE_CONDA "$@" | tr -d \x27\\r\x27/g')"`
+    then relaunch vscode and choose your virtual environment (view vscode statusbar and click to change)
+
+  * with nixpkgs
+    ```
+    nix-env -iA nixpkgs.conda
+    echo 'source $HOME/.conda/etc/profile.d/conda.sh' | tee -a ~/.bashrc -a ~/.zshrc | sh
+    conda install --name base conda=24.3.0
+    conda update conda
+    ```
+    then choose your virtual environment (view vscode statusbar and click to change)
+
+  * with brew
+    ```
+    brew install mambaforge
+    conda init
+    ```
+    then relaunch vscode and choose your virtual environment (view vscode statusbar and click to change)
+
+  * cheatsheet: `curl cht.sh/conda`
+
+
+### pixi virtual environment
+
+  * there's a pull request `https://github.com/microsoft/vscode-python/pull/22968` to support pixi virtual environment
+    then you will be able to choose your virtual environment inside vscode
+    meanwhile run `pixi init` to initialize a project then `pixi add python` to add dependencies then `pixi shell` on linux/mac/windows or `pixi run zsh` on msys2 to activate a virtual environment
+    then launch `code .` then select the virtual environment (view vscode statusbar and click to change), then the python LSP (completion, diagnostics ...) for external libraries should work
+
+  * alternatively in a new terminal run `pixi init` > `pixi add python` > `pixi run zsh` (the last command should be executed in every new terminal)
+
+  * RetroNvim already adds `"python.defaultInterpreterPath": ".\\.pixi\\envs\\default\\python.exe"` in `settings.json` as default virtual-environment/interpreter on Windows 10
+    if overwritten then manually choose the pixi virtual environment  (view vscode statusbar and click to change) `.\\.pixi\\envs\\default\\python.exe` on windows and `./.pixi/envs/default/bin/python` on linux/macos
+
+  * cheatsheet: `https://pixi.sh/latest/basic_usage` `https://code.visualstudio.com/docs/python/environments`
+
+
 ### additional chrome extensions:
   * [surfingkeys](https://chromewebstore.google.com/detail/surfingkeys/gfbliohnnapiefjpjlpjnehglfpaknnc)
   vim shortcuts/text-editing
   * [youtube-anywhere-remote](https://chromewebstore.google.com/detail/youtube-anywhere-remote/hjimacdiplfkaobglkdgkmhlamjjlnik)
   youtube player shortcuts from anywhere
   * [spotify web player hotkeys](https://chromewebstore.google.com/detail/spotify-web-player-hotkey/pdcbjjmgfakcbbchppeemlfpfgkdmjji)
-  spotify player shortcuts from anywhere 
+  spotify player shortcuts from anywhere
 
 ### additional vscode extensions:
   * [tokyo-night](https://marketplace.visualstudio.com/items?itemName=drewxs.tokyo-night-dark) colorscheme
