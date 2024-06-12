@@ -31,6 +31,39 @@
 
     `NVIM_APPNAME=retronvim nvim`
 
+### install only RetroNvim's neovim
+
+  * on linux/macos
+
+    ```bash
+    curl -L pixi.sh/install.sh | bash
+    pixi global install nvim git
+    curl -L https://raw.githubusercontent.com/YeferYV/RetroNvim/main/nvim/init.lua --create-dirs --output $HOME/.config/nvim/init.lua
+    ```
+
+    additionally install yazi and lazygit with:
+
+    ```bash
+    pixi global install -c https://prefix.dev/rust-forge -c conda-forge yazi lazygit
+    ```
+
+  * on Windows 10/11 (using powershell)(relaunch terminal after installing dependencies to update PATH)
+
+    ```sh
+    winget install neovim.neovim.nightly git.git prefix-dev.pixi
+    ~/appdata/local/pixi/bin/pixi global install m2w64-gcc                                                              # treesitter requires gcc
+    [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\bin", "user")                         # add bash.exe to PATH permanently
+    [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;$HOME\.pixi\envs\m2w64-gcc\Library\mingw-w64\bin", "user") # add gcc.exe to PATH permanently
+    mkdir ${env:LOCALAPPDATA}/nvim
+    curl https://raw.githubusercontent.com/YeferYV/RetroNvim/main/nvim/init.lua -outfile ${env:LOCALAPPDATA}/nvim/init.lua
+    ```
+
+    additionally install yazi and lazygit with:
+
+    ```bash
+    pixi global install -c https://prefix.dev/rust-forge -c conda-forge yazi lazygit  # pixi installs them with the yazi.bat and lazygit.bat executable name
+    ```
+
 ### slow `h`, `j`, `k`, `l` workaround
 
   * add this to your `keybindings.json`, but won't restore cursor position when moving up and down,
