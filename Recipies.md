@@ -64,6 +64,31 @@
     pixi global install -c https://prefix.dev/rust-forge -c conda-forge yazi lazygit  # pixi installs them with the yazi.bat and lazygit.bat executable name
     ```
 
+
+### Msys2's zsh support for Windows terminal
+
+    * copy Retronvim's `.zshrc` to `~/.zshrc` then add this to your `settings.json` (ctrl+shift+p then `open settings file (JSON)`)
+
+    ```
+    "profiles":
+    {
+        "list":
+        [
+            {
+                "commandline": "sh -c 'HOME=/c/Users/$(whoami); msys2.cmd -shell zsh -full-path'",
+                "guid": "{00000000-0000-0000-ba54-000000000001}",
+                "icon": "%USERPROFILE%/scoop/apps/msys2/current/msys2.ico",
+                "name": "zsh (MSYS2)",
+                "startingDirectory": "%USERPROFILE%"
+            },
+        ]
+    },
+    ```
+    * tip: `ctrl + shift + m` to enter marks-mode (tmux-like copy mode)
+
+    * `alt+o` (keymap to open yazi) outputs string sequences on yazi `v0.2.5` but not in `<= v0.2.4` only in Msys2's zsh
+
+
 ### slow `h`, `j`, `k`, `l` workaround
 
   * add this to your `keybindings.json`, but won't restore cursor position when moving up and down,
