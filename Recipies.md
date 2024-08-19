@@ -2,8 +2,8 @@
 
   * add this to your `settings.json`
 
-  ```
-  {
+    ```json
+    {
     "whichkey.bindingOverrides": [
       {
         "keys": "g.s",
@@ -12,8 +12,8 @@
         "command":"workbench.action.gotoLine",
       }
     ]
-  }
-  ```
+    }
+    ```
 
   [read more](https://vspacecode.github.io/docs/whichkey)
 
@@ -21,7 +21,7 @@
 
   * copy retronvim's init.lua and add your plugins/modification:
 
-    `cp ~/.vscode/extensions/yeferyv.retronvim-0.0.2/nvim/init.lua ~/.config/retronvim/init.lua`
+    `cp ~/.vscode/extensions/yeferyv.retronvim-0.1.0/nvim/init.lua ~/.config/retronvim/init.lua`
 
     add to your `settings.json`:
 
@@ -30,6 +30,36 @@
     open (to test/debug) with:
 
     `NVIM_APPNAME=retronvim nvim`
+
+  * example install [vscode-multiple-cursor](https://github.com/vscode-neovim/vscode-multi-cursor.nvim)
+
+    add to your `init.lua`:
+
+    ```lua
+    add('https://github.com/vscode-neovim/vscode-multi-cursor.nvim')
+    require('vscode-multi-cursor').setup()
+
+    map('n', 'gb', 'mciw*<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor (select and find)" })
+    map('n', 'gB', 'mcgfn<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor (find selected)" })
+    map('n', 'go', 'mciwj<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor down" })
+    map('n', 'gO', 'mciwk<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor up" })
+    map('x', 'gb', 'mc*<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor (select and find)" })
+    map('x', 'gB', 'mc*<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor (find selected)" })
+    map('x', 'go', 'omcj<cmd>nohl<cr>', { remap = true, desc = "visual selected to virtual cursor (ctrl+left=prevword)" })
+    map('x', 'gO', 'omck<cmd>nohl<cr>', { remap = true, desc = "visual selected to virtual cursor (ctrl+right=nextword)" })
+    map(
+      { "n", "x" },
+      "gW",
+      function()
+        vim.cmd([[ execute "normal vii" ]])
+        local mode = vim.api.nvim_get_mode().mode
+        require('vscode-multi-cursor').start_left { no_selection = mode == '\x16' }
+        require('vscode-neovim').action("cursorWordEndRightSelect")
+      end,
+      { silent = true, desc = "word-column multicursor (vscode only)" }
+    )
+
+    ```
 
 ### install only RetroNvim's neovim
 
@@ -41,6 +71,13 @@
     curl -L https://raw.githubusercontent.com/YeferYV/RetroNvim/main/nvim/init.lua --create-dirs --output $HOME/.config/nvim/init.lua
     ```
 
+    alternatively download retronvim's git-submodules too
+
+    ```bash
+    git clone --recursive https://YeferYV/RetroNvim ~/.config/retronvim
+    NVIM_APPNAME=retronvim/nvim nvim
+    ```
+
     additionally install yazi and lazygit with:
 
     ```bash
@@ -50,26 +87,50 @@
   * on Windows 10/11 (using powershell)(relaunch terminal after installing dependencies to update PATH)
 
     ```sh
-    winget install neovim.neovim.nightly git.git prefix-dev.pixi
-    ~/appdata/local/pixi/bin/pixi global install m2w64-gcc                                                              # treesitter requires gcc
-    [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\bin", "user")                         # add bash.exe to PATH permanently
-    [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;$HOME\.pixi\envs\m2w64-gcc\Library\mingw-w64\bin", "user") # add gcc.exe to PATH permanently
+    winget install neovim.neovim.nightly git.git
     mkdir ${env:LOCALAPPDATA}/nvim
     curl https://raw.githubusercontent.com/YeferYV/RetroNvim/main/nvim/init.lua -outfile ${env:LOCALAPPDATA}/nvim/init.lua
     ```
 
-    additionally install yazi and lazygit with:
+    additionally install yazi, lazygit, and gcc using scoop package manager:
 
-    ```bash
-    pixi global install -c https://prefix.dev/rust-forge -c conda-forge yazi lazygit  # pixi installs them with the yazi.bat and lazygit.bat executable name
+    ```sh
+    set-executionpolicy remotesigned currentuser  # to allow script execution
+    curl get.scoop.sh | iex                       # to install scoop
+    scoop bucket add extras                       # to add more package repositories
+    scoop install lazygit yazi gcc
     ```
 
+    alternative way to install gcc using pixi package manager:
+
+    ```sh
+    winget install prefix-dev.pixi
+    ~/appdata/local/pixi/bin/pixi global install m2w64-gcc                                                              # treesitter requires gcc
+    [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;$HOME\.pixi\envs\m2w64-gcc\Library\mingw-w64\bin", "user") # add gcc.exe to PATH permanently
+    ```
+
+    alternative way to install microsoft `C` compiler using winget package manager:
+
+    [gist tutorial](https://gist.github.com/robotdad/83041ccfe1bea895ffa0739192771732)
+    [youtube tutorial](https://www.youtube.com/watch?v=x6OBMfLTLhA)
+
+    ```sh
+    winget install Microsoft.VisualStudio.2022.BuilTools --force --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools"
+    [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files (x86)\Microsoft Visual Studio\2022\BuilTools\VC\Tools\MSVC\14.40.33807\bin\Hostx64\x64\cl.exe", "user") # PATH may change according to new version
+    ```
+
+    additionally add git-bash and git's unix commands to PATH permanently
+
+    ```sh
+    [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\bin", "user")
+    [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\usr\bin", "user")
+    ```
 
 ### Msys2's zsh support for Windows terminal
 
-    * copy Retronvim's `.zshrc` to `~/.zshrc` then add this to your `settings.json` (ctrl+shift+p then `open settings file (JSON)`)
+  * copy Retronvim's `.zshrc` to `~/.zshrc` then add this to your `settings.json` (ctrl+shift+p then `open settings file (JSON)`)
 
-    ```
+    ```json
     "profiles":
     {
         "list":
@@ -84,12 +145,12 @@
         ]
     },
     ```
-    * tip: `ctrl + shift + m` to enter marks-mode (tmux-like copy mode)
+  * tip: `ctrl + shift + m` to enter marks-mode (tmux-like copy mode)
 
-    * `alt+o` (keymap to open yazi) outputs string sequences on yazi `v0.2.5` but not in `<= v0.2.4` only in Msys2's zsh
+  * `alt+o` (keymap to open yazi) outputs string sequences on yazi `v0.2.5` but not in `<= v0.2.4` only in Msys2's zsh
 
 
-### slow `h`, `j`, `k`, `l` workaround
+### slow `h`, `j`, `k`, `l` workaround or wait until vscode supports [webgpu](https://github.com/microsoft/vscode/issues/221145)
 
   * add this to your `keybindings.json`, but won't restore cursor position when moving up and down,
     neither `<number>h`,`<number>j`,`<number>k`,`<number>l`, `gh`, `gl`, `gnh`, `gph` will be supported,
@@ -97,7 +158,7 @@
     press `<esc>` two or more times if `h`, `j`, `k` and `l` doesn't want to use the vscode arrows keys remaps (e.g. sometimes after flash.nvim),
     added by default on Windows 10/11
 
-    ```
+    ```json
     {
       "key": "h",
       "command": "cursorLeft",
@@ -133,7 +194,7 @@
   * disable `cursorLeft`, `cursorDown`, `cursorUp`, `cursorRight` (which were mapped to `h`, `j`, `k`, `l` for performance on Windows10).
     add this to your `keybindings.json`
 
-    ```
+    ```json
     { "key": "h", "command": "-cursorLeft", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
     { "key": "j", "command": "-cursorDown", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
     { "key": "k", "command": "-cursorUp", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
@@ -149,7 +210,7 @@
     then relaunch vscode and choose your virtual environment (view vscode statusbar and click to change)
 
   * with nixpkgs
-    ```
+    ```sh
     nix-env -iA nixpkgs.conda
     echo 'source $HOME/.conda/etc/profile.d/conda.sh' | tee -a ~/.bashrc -a ~/.zshrc | sh
     conda install --name base conda=24.3.0
@@ -158,7 +219,7 @@
     then choose your virtual environment (view vscode statusbar and click to change)
 
   * with brew
-    ```
+    ```sh
     brew install mambaforge
     conda init
     ```
@@ -169,12 +230,10 @@
 
 ### pixi virtual environment
 
-  * there's a pull request `https://github.com/microsoft/vscode-python/pull/22968` to support pixi virtual environment
-    then you will be able to choose your virtual environment inside vscode
-    meanwhile run `pixi init` to initialize a project then `pixi add python` to add dependencies then `pixi shell` on linux/mac/windows or `pixi run zsh` on msys2 to activate a virtual environment
+  * run `pixi init` to initialize a project then `pixi add python` to add dependencies then `pixi shell` on linux/mac/windows or `pixi run zsh` on msys2 to activate a virtual environment
     then launch `code .` then select the virtual environment (view vscode statusbar and click to change), then the python LSP (completion, diagnostics ...) for external libraries should work
 
-  * alternatively in a new terminal run `pixi init` > `pixi add python` > `pixi run zsh` (the last command should be executed in every new terminal)
+  * alternatively in a new terminal run `pixi init` > `pixi add python` > `pixi run zsh`
 
   * RetroNvim already adds `"python.defaultInterpreterPath": ".\\.pixi\\envs\\default\\python.exe"` in `settings.json` as default virtual-environment/interpreter on Windows 10
     if overwritten then manually choose the pixi virtual environment  (view vscode statusbar and click to change) `.\\.pixi\\envs\\default\\python.exe` on windows and `./.pixi/envs/default/bin/python` on linux/macos
@@ -189,8 +248,3 @@
   youtube player shortcuts from anywhere
   * [spotify web player hotkeys](https://chromewebstore.google.com/detail/spotify-web-player-hotkey/pdcbjjmgfakcbbchppeemlfpfgkdmjji)
   spotify player shortcuts from anywhere
-
-### additional vscode extensions:
-  * [tokyo-night](https://marketplace.visualstudio.com/items?itemName=drewxs.tokyo-night-dark) colorscheme
-  * [bookmarks](https://marketplace.visualstudio.com/items?itemName=alefragnani.Bookmarks) whichkey has entries for this extension
-  * [git-indicators](https://marketplace.visualstudio.com/items?itemName=lamartire.git-indicators) status-bar with git changes
