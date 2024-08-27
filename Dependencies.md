@@ -1,21 +1,19 @@
 # TERMINAL DEPENDENCIES (optional):
 
-| Dependencies                                                                           | Description                                                                               |
-| :------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
-| [git](https://github.com/git-for-windows/git)                                          | required if you want to install retronvim from source                                     |
-| [gcc](https://scoop.sh/#/apps?q=gcc)                                                   | required if you want to install extra treesitter-grammars (using `:TSInstall`)            |
-| [tree-sitter](https://github.com/tree-sitter/tree-sitter)                              | required if you want to install extra treesitter-grammars (using `:TSInstallFromGrammar`) |
-| [eza](https://github.com/eza-community/eza)                                            | `ls` with icons                                                                           |
-| [FiraCode](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode) | font ligatures + yazi icons + neovim icons                                                |
-| [fzf](https://github.com/junegunn/fzf)                                                 | search files inside yazi and search history in zsh                                        |
-| [karabiner-elements](https://github.com/pqrs-org/Karabiner-Elements)                   | required by kanata on macos                                                               |
-| [lazygit](https://github.com/jesseduffield/lazygit)                                    | git UI in the terminal                                                                    |
-| [Msys2](https://www.msys2.org/)                                                        | unix commands/shell for Windows 10/11                                                     |
-| [npm](https://www.npmjs.com/)                                                          | used by mason.nvim                                                                        |
-| [ripdrag](https://github.com/nik012003/ripdrag)                                        | drag and drop files from yazi (only supports linux by now)                                |
-| [ripgrep](https://github.com/BurntSushi/ripgrep)                                       | search text inside files, used in yazi                                                    |
-| [starship](https://github.com/starship/starship)                                       | zsh prompt with git support                                                               |
-| [zsh](https://github.com/zsh-users/zsh)                                                | posix compliant shell with syntax-highlighting + suggestions support                      |
+| Dependencies                                                                           | Description                                                                                                               |
+| :------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
+| [zig](https://github.com/ziglang/zig)                                                  | to compile treesitter parsers on Windows 10/11 (compiling with gcc doesn't support treesitter highlight on Windows 10/11) |
+| [git](https://github.com/git-for-windows/git)                                          | required if you want to install retronvim from source                                                                     |
+| [eza](https://github.com/eza-community/eza)                                            | `ls` with icons                                                                                                           |
+| [FiraCode](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode) | font ligatures + yazi icons + neovim icons                                                                                |
+| [fzf](https://github.com/junegunn/fzf)                                                 | search files inside yazi and search history in zsh                                                                        |
+| [karabiner-elements](https://github.com/pqrs-org/Karabiner-Elements)                   | required by kanata on macos                                                                                               |
+| [lazygit](https://github.com/jesseduffield/lazygit)                                    | git UI in the terminal                                                                                                    |
+| [Msys2](https://www.msys2.org/)                                                        | unix commands/shell for Windows 10/11                                                                                     |
+| [npm](https://www.npmjs.com/)                                                          | used by mason.nvim                                                                                                        |
+| [ripdrag](https://github.com/nik012003/ripdrag)                                        | drag and drop files from yazi (only supports linux by now)                                                                |
+| [starship](https://github.com/starship/starship)                                       | zsh prompt with git support                                                                                               |
+| [zsh](https://github.com/zsh-users/zsh)                                                | posix compliant shell with syntax-highlighting + suggestions support                                                      |
 
 # RetroNvim is shipped with:
 
@@ -27,14 +25,13 @@
 | [kanata](https://github.com/jtroo/kanata)                                                     | keyboard layout with vim-like arrow keys             | binary        |
 | [zsh-fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | zsh plugin                                           | git-submodule |
 | [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions/)                      | zsh plugin                                           | git-submodule |
-| [bookmarks-persistence.yazi](https://github.com/DreamMaoMao/bookmarks-persistence.yazi)       | yazi plugin                                          | git-submodule |
-| [fg.yazi](https://github.com/DreamMaoMao/fg.yazi)                                             | yazi plugin                                          | git-submodule |
+| [bookmarks-persistence.yazi](https://gitee.com/DreamMaoMao/bookmarks-persistence.yazi)        | yazi plugin                                          | git-submodule |
 
 ## Neovim extensions (shipped as git-submodule inside RetroNvim):
 
 | Neovim dependency                                                                             | Description                                                      | only inside |
 | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------- |
-| [codeium.nvim](https://github.com/Exafunction/codeium.vim)                                    | AI suggestions                                                   | neovim      |
+| [codeium.nvim](https://github.com/Exafunction/codeium.vim)                                    | AI suggestions (run `:Codeium Auth` then `:Codeium Enable`)      | neovim      |
 | [flash.nvim](https://github.com/folke/flash.nvim)                                             | search with labels                                               |             |
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)                          | snippets collection for a set of different programming languages | neovim      |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                                   | edit/preview git changes                                         | neovim      |
