@@ -48,17 +48,14 @@
     map('x', 'go', 'omcj<cmd>nohl<cr>', { remap = true, desc = "visual selected to virtual cursor (ctrl+left=prevword)" })
     map('x', 'gO', 'omck<cmd>nohl<cr>', { remap = true, desc = "visual selected to virtual cursor (ctrl+right=nextword)" })
     map(
-      { "n", "x" },
+      { "n" },
       "gW",
       function()
-        vim.cmd([[ execute "normal vii" ]])
-        local mode = vim.api.nvim_get_mode().mode
-        require('vscode-multi-cursor').start_left { no_selection = mode == '\x16' }
-        require('vscode-neovim').action("cursorWordEndRightSelect")
+        vim.cmd [[ call feedkeys('viimi') ]]
+        vim.defer_fn(function() vscode.action("cursorWordEndRightSelect") end, 100)
       end,
-      { silent = true, desc = "word-column multicursor (vscode only)" }
+      { desc = "word-column multicursor (vscode only)" }
     )
-
     ```
 
 ### install only RetroNvim's neovim
