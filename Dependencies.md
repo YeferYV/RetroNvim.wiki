@@ -14,6 +14,7 @@
 | [ripdrag](https://github.com/nik012003/ripdrag)                                        | drag and drop files from yazi (only supports linux by now)                                                                |
 | [starship](https://github.com/starship/starship)                                       | zsh prompt with git support                                                                                               |
 | [zsh](https://github.com/zsh-users/zsh)                                                | posix compliant shell with syntax-highlighting + suggestions support                                                      |
+| [7zip](https://7-zip.org)                                                              | for yazi's archive manager (extract, list)                                                                                |
 
 # RetroNvim is shipped with:
 
@@ -29,23 +30,16 @@
 
 ## Neovim extensions (shipped as git-submodule inside RetroNvim):
 
-| Neovim dependency                                                                             | Description                                                      | only inside |
-| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------- |
-| [codeium.nvim](https://github.com/Exafunction/codeium.vim)                                    | AI suggestions (run `:Codeium Auth` then `:Codeium Enable`)      | neovim      |
-| [flash.nvim](https://github.com/folke/flash.nvim)                                             | search with labels                                               |             |
-| [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)                          | snippets collection for a set of different programming languages | neovim      |
-| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                                   | edit/preview git changes                                         | neovim      |
-| [luasnip](https://github.com/L3MON4D3/LuaSnip)                                                | snippet engine                                                   | neovim      |
-| [mason.nvim](https://github.com/williamboman/mason.nvim)                                      | LSP/linter/formatter binary installer                            | neovim      |
-| [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim)                  | compatibility between mason and nvim-lspconfig                   | neovim      |
-| [mason-null-ls.nvim](https://github.com/jay-babu/mason-null-ls.nvim)                          | compatibility between mason and none-ls                          | neovim      |
-| [mini.nvim](https://github.com/echasnovski/mini.nvim)                                         | library of 40+ independent Lua modules                           |             |
-| [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim)                                     | default configurations for formatters and linters                | neovim      |
-| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)                                    | default configurations for LSP                                   | neovim      |
-| [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                         | required by nvim-treesitter-textobjects                          |             |
-| [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) | Syntax aware text-objects                                        |             |
-| [nvim-various-textobjs](https://github.com/chrisgrieser/nvim-various-textobjs)                | text objects based on regex                                      |             |
-| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                      | lua modules required by none-ls                                  | neovim      |
+| Neovim dependency                                                                             | Description                                      | only inside |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------ | ----------- |
+| [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim)                          | AI suggestions (`:SupermavenStop` to disable it) | neovim      |
+| [flash.nvim](https://github.com/folke/flash.nvim)                                             | search with labels                               |             |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                                   | edit/preview git changes                         | neovim      |
+| [mason.nvim](https://github.com/williamboman/mason.nvim)                                      | LSP/linter/formatter binary installer            | neovim      |
+| [mini.nvim](https://github.com/echasnovski/mini.nvim)                                         | library of 40+ independent Lua modules           |             |
+| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)                                    | default configurations for LSP                   | neovim      |
+| [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                         | required by nvim-treesitter-textobjects          |             |
+| [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) | Syntax aware text-objects                        |             |
 
 ## Modules used which are part of mini.nvim extension
 
@@ -62,6 +56,7 @@
 | mini.deps        | Plugin manager                           | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-deps.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-deps.txt)        |
 | mini.extra       | Extra 'mini.nvim' functionality          | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-extra.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-extra.txt)       |
 | mini.files       | Navigate and manipulate file system      | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-files.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-files.txt)       |
+| mini.hipatterns  | Highlight patterns in text               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-hipatterns.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-hipatterns.txt)  |
 | mini.icons       | Icon provider                            | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-icons.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-icons.txt)       |
 | mini.indentscope | Visualize and work with indent scope     | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-indentscope.md) | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-indentscope.txt) |
 | mini.misc        | Miscellaneous functions                  | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-misc.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-misc.txt)        |
