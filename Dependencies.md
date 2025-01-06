@@ -28,7 +28,8 @@
 | [ripgrep](https://github.com/BurntSushi/ripgrep)          | search file content using regex pattern (or use vscode finder `ctrl+shift+f` or neovim `:Pick grep_live` which is mapped to `<space>fF`) |
 | [sxiv](https://github.com/xyb3rt/sxiv)                    | image viewer (linux only) (or use vscode viewer)                                                                                         |
 | [zathura](https://github.com/pwmt/zathura)                | pdf viewer (linux only) (or use [vscode-pdf](https://github.com/tomoki1207/vscode-pdfviewer))                                            |
-| [zip](https://infozip.sourceforge.net/Zip.html)           | to create zip                                                                                                                            |
+| [zip](https://infozip.sourceforge.net/Zip.html)           | compress files                                                                                                                           |
+| [unzip](http://infozip.sourceforge.net/UnZip.html)        | decompress file (in case of 7zip doesn't work)                                                                                           |
 
 # RetroNvim is shipped with:
 
