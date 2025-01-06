@@ -16,6 +16,20 @@
 | [zsh](https://github.com/zsh-users/zsh)                                                | posix compliant shell with syntax-highlighting + suggestions support                                                      |
 | [7zip](https://7-zip.org)                                                              | for yazi's archive manager (extract, list)                                                                                |
 
+# YAZI DEPENDENCIES (optional):
+
+| Dependencies                                              | Description                                                                                                                              |
+| :-------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| [devour](https://github.com/salman-abedin/devour)         | hides your current window before launching an external program and unhides it after quitting (linux only)                                |
+| [file](https://github.com/file/file)                      | file previewer if you are using powershell                                                                                               |
+| [ffmpeg](https://github.com/FFmpeg/FFmpeg)                | video previewer                                                                                                                          |
+| [imagemagick](https://github.com/imagemagick/imagemagick) | pdf previewer                                                                                                                            |
+| [mpv](https://github.com/mpv-player/mpv)                  | video/image player (or use vscode player)                                                                                                |
+| [ripgrep](https://github.com/BurntSushi/ripgrep)          | search file content using regex pattern (or use vscode finder `ctrl+shift+f` or neovim `:Pick grep_live` which is mapped to `<space>fF`) |
+| [sxiv](https://github.com/xyb3rt/sxiv)                    | image viewer (linux only) (or use vscode viewer)                                                                                         |
+| [zathura](https://github.com/pwmt/zathura)                | pdf viewer (linux only) (or use [vscode-pdf](https://github.com/tomoki1207/vscode-pdfviewer))                                            |
+| [zip](https://infozip.sourceforge.net/Zip.html)           | to create zip                                                                                                                            |
+
 # RetroNvim is shipped with:
 
 | Dependencies                                                                                  | Description                                          | shipped as    |
