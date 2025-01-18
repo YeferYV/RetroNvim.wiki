@@ -20,6 +20,7 @@
 
 | Dependencies                                              | Description                                                                                                                              |
 | :-------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| [bat](https://github.com/sharkdp/bat)                     | pager with syntax highlighting                                                                                                           |
 | [devour](https://github.com/salman-abedin/devour)         | hides your current window before launching an external program and unhides it after quitting (linux only)                                |
 | [file](https://github.com/file/file)                      | file previewer if you are using powershell                                                                                               |
 | [ffmpeg](https://github.com/FFmpeg/FFmpeg)                | video previewer                                                                                                                          |
