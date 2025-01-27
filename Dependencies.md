@@ -22,9 +22,9 @@
 | :-------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
 | [bat](https://github.com/sharkdp/bat)                     | pager with syntax highlighting                                                                                                           |
 | [devour](https://github.com/salman-abedin/devour)         | hides your current window before launching an external program and unhides it after quitting (linux only)                                |
-| [file](https://github.com/file/file)                      | file previewer if you are using powershell                                                                                               |
 | [ffmpeg](https://github.com/FFmpeg/FFmpeg)                | video previewer                                                                                                                          |
 | [imagemagick](https://github.com/imagemagick/imagemagick) | pdf previewer                                                                                                                            |
+| [less](https://github.com/jftuga/less-Windows)            | required by bat to be able to scroll                                                                                                     |
 | [mpv](https://github.com/mpv-player/mpv)                  | video/image player (or use vscode player)                                                                                                |
 | [ripgrep](https://github.com/BurntSushi/ripgrep)          | search file content using regex pattern (or use vscode finder `ctrl+shift+f` or neovim `:Pick grep_live` which is mapped to `<space>fF`) |
 | [sxiv](https://github.com/xyb3rt/sxiv)                    | image viewer (linux only) (or use vscode viewer)                                                                                         |
@@ -37,12 +37,13 @@
 | Dependencies                                                                                  | Description                                          | shipped as    |
 | :-------------------------------------------------------------------------------------------- | :--------------------------------------------------- | ------------- |
 | [vcredist2022](https://scoop.sh/#/apps?q=vcredist)                                            | library required by neovim and yazi on Windows 10/11 | .dll          |
-| [neovim](https://github.com/neovim/neovim)                                                    | mini.completion requires version >= v0.11            | binary        |
+| [neovim](https://github.com/neovim/neovim)                                                    | for mini.completion it requires version >= v0.11     | binary        |
 | [yazi](https://github.com/sxyazi/yazi)                                                        | terminal file manager                                | binary        |
 | [kanata](https://github.com/jtroo/kanata)                                                     | keyboard layout with vim-like arrow keys             | binary        |
 | [zsh-fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | zsh plugin                                           | git-submodule |
 | [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions/)                      | zsh plugin                                           | git-submodule |
 | [bookmarks-persistence.yazi](https://gitee.com/DreamMaoMao/bookmarks-persistence.yazi)        | yazi plugin                                          | git-submodule |
+| [yazi-rs.plugins](https://github.com/yazi-rs/plugins)                                         | yazi plugin (git signs + mime + smart-enter)         | git-submodule |
 
 ## Neovim extensions (shipped as git-submodule inside RetroNvim):
 
@@ -56,6 +57,8 @@
 | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)                                    | default configurations for LSP                   | neovim      |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                         | required by nvim-treesitter-textobjects          |             |
 | [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) | Syntax aware text-objects                        |             |
+| [nvim-tree](https://github.com/nvim-tree/nvim-tree.lua)                                       | file explorer tree                               | neovim      |
+| [snacks.nvim](https://github.com/folke/snacks.nvim)                                           | fzf like + vim.ui.input + indent markers         | neovim      |
 
 ## Modules used which are part of mini.nvim extension
 
@@ -80,9 +83,10 @@
 | mini.operators   | Text edit operators                      | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-operators.md)   | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-operators.txt)   |
 | mini.pairs       | Autopairs                                | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-pairs.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-pairs.txt)       |
 | mini.pick        | Pick anything                            | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-pick.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-pick.txt)        |
+| mini.snippets    | Manage and expand snippets               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-snippets.md)    | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-snippets.txt)    |
 | mini.splitjoin   | Split and join arguments                 | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-splitjoin.md)   | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-splitjoin.txt)   |
-| mini.statusline  | Statusline                               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-statusline.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-statusline.txt)  |
 | mini.starter     | Start screen                             | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-starter.md)     | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-starter.txt)     |
+| mini.statusline  | Statusline                               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-statusline.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-statusline.txt)  |
 | mini.surround    | Surround actions                         | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-surround.md)    | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-surround.txt)    |
 | mini.tabline     | Tabline                                  | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-tabline.md)     | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-tabline.txt)     |
 
