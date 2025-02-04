@@ -7,6 +7,7 @@
 | [eza](https://github.com/eza-community/eza)                                            | `ls` with icons                                                                                                           |
 | [FiraCode](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode) | font ligatures + yazi icons + neovim icons                                                                                |
 | [fzf](https://github.com/junegunn/fzf)                                                 | search files inside yazi and search history in zsh                                                                        |
+| [fd](https://github.com/sharkdp/fd)                                                    | required by Snacks.explorer and optional for yazi                                                                         |
 | [karabiner-elements](https://github.com/pqrs-org/Karabiner-Elements)                   | required by kanata on macos                                                                                               |
 | [lazygit](https://github.com/jesseduffield/lazygit)                                    | git UI in the terminal                                                                                                    |
 | [Msys2](https://www.msys2.org/)                                                        | unix commands/shell for Windows 10/11                                                                                     |
@@ -51,14 +52,11 @@
 | --------------------------------------------------------------------------------------------- | ------------------------------------------------ | ----------- |
 | [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim)                          | AI suggestions (`:SupermavenStop` to disable it) | neovim      |
 | [flash.nvim](https://github.com/folke/flash.nvim)                                             | search with labels                               |             |
-| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                                   | edit/preview git changes                         | neovim      |
 | [mason.nvim](https://github.com/williamboman/mason.nvim)                                      | LSP/linter/formatter binary installer            | neovim      |
 | [mini.nvim](https://github.com/echasnovski/mini.nvim)                                         | library of 40+ independent Lua modules           |             |
-| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)                                    | default configurations for LSP                   | neovim      |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                         | required by nvim-treesitter-textobjects          |             |
 | [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) | Syntax aware text-objects                        |             |
-| [nvim-tree](https://github.com/nvim-tree/nvim-tree.lua)                                       | file explorer tree                               | neovim      |
-| [snacks.nvim](https://github.com/folke/snacks.nvim)                                           | fzf like + vim.ui.input + indent markers         | neovim      |
+| [snacks.nvim](https://github.com/folke/snacks.nvim)                                           | fzf + ripgrep + indent markers + file explorer   | neovim      |
 
 ## Modules used which are part of mini.nvim extension
 
@@ -73,6 +71,7 @@
 | mini.completion  | Completion and signature help            | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-completion.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-completion.txt)  |
 | mini.cursorword  | Autohighlight word under cursor          | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-cursorword.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-cursorword.txt)  |
 | mini.deps        | Plugin manager                           | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-deps.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-deps.txt)        |
+| mini.diff        | Work with diff hunks                     | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-diff.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-diff.txt)        |
 | mini.extra       | Extra 'mini.nvim' functionality          | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-extra.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-extra.txt)       |
 | mini.files       | Navigate and manipulate file system      | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-files.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-files.txt)       |
 | mini.hipatterns  | Highlight patterns in text               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-hipatterns.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-hipatterns.txt)  |
@@ -82,7 +81,6 @@
 | mini.notify      | Show notifications                       | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-notify.md)      | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-notify.txt)      |
 | mini.operators   | Text edit operators                      | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-operators.md)   | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-operators.txt)   |
 | mini.pairs       | Autopairs                                | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-pairs.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-pairs.txt)       |
-| mini.pick        | Pick anything                            | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-pick.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-pick.txt)        |
 | mini.snippets    | Manage and expand snippets               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-snippets.md)    | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-snippets.txt)    |
 | mini.splitjoin   | Split and join arguments                 | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-splitjoin.md)   | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-splitjoin.txt)   |
 | mini.starter     | Start screen                             | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-starter.md)     | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-starter.txt)     |
