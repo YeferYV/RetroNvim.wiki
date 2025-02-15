@@ -1,21 +1,21 @@
 # TERMINAL DEPENDENCIES (optional):
 
-| Dependencies                                                                           | Description                                                                                                               |
-| :------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
-| [zig](https://github.com/ziglang/zig)                                                  | to compile treesitter parsers on Windows 10/11 (compiling with gcc doesn't support treesitter highlight on Windows 10/11) |
-| [git](https://github.com/git-for-windows/git)                                          | required if you want to install retronvim from source                                                                     |
-| [eza](https://github.com/eza-community/eza)                                            | `ls` with icons                                                                                                           |
-| [FiraCode](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode) | font ligatures + yazi icons + neovim icons                                                                                |
-| [fzf](https://github.com/junegunn/fzf)                                                 | search files inside yazi and search history in zsh                                                                        |
-| [fd](https://github.com/sharkdp/fd)                                                    | required by Snacks.explorer and optional for yazi                                                                         |
-| [karabiner-elements](https://github.com/pqrs-org/Karabiner-Elements)                   | required by kanata on macos                                                                                               |
-| [lazygit](https://github.com/jesseduffield/lazygit)                                    | git UI in the terminal                                                                                                    |
-| [Msys2](https://www.msys2.org/)                                                        | unix commands/shell for Windows 10/11                                                                                     |
-| [npm](https://www.npmjs.com/)                                                          | used by mason.nvim                                                                                                        |
-| [ripdrag](https://github.com/nik012003/ripdrag)                                        | drag and drop files from yazi (only supports linux by now)                                                                |
-| [starship](https://github.com/starship/starship)                                       | zsh prompt with git support                                                                                               |
-| [zsh](https://github.com/zsh-users/zsh)                                                | posix compliant shell with syntax-highlighting + suggestions support                                                      |
-| [7zip](https://7-zip.org)                                                              | for yazi's archive manager (extract, list)                                                                                |
+| Dependencies                                                                                  | Description                                                          |
+| :-------------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
+| [git](https://github.com/git-for-windows/git)                                                 | required if you want to install retronvim from source                |
+| [eza](https://github.com/eza-community/eza)                                                   | `ls` with icons                                                      |
+| [FiraCode](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode)        | font ligatures + yazi icons + neovim icons                           |
+| [fzf](https://github.com/junegunn/fzf)                                                        | search files inside yazi and search history in zsh                   |
+| [karabiner-elements](https://github.com/pqrs-org/Karabiner-Elements)                          | required by kanata on macos                                          |
+| [lazygit](https://github.com/jesseduffield/lazygit)                                           | git UI in the terminal                                               |
+| [Msys2](https://www.msys2.org/)                                                               | unix commands/shell for Windows 10/11                                |
+| [npm](https://www.npmjs.com/)                                                                 | used by mason.nvim                                                   |
+| [ripdrag](https://github.com/nik012003/ripdrag)                                               | drag and drop files from yazi (only supports linux by now)           |
+| [starship](https://github.com/starship/starship)                                              | zsh prompt with git support                                          |
+| [zsh](https://github.com/zsh-users/zsh)                                                       | posix compliant shell with syntax-highlighting + suggestions support |
+| [zsh-fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | zsh plugin                                                           |
+| [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions/)                      | zsh plugin                                                           |
+| [7zip](https://7-zip.org)                                                                     | for yazi's archive manager (extract, list)                           |
 
 # YAZI DEPENDENCIES (optional):
 
@@ -35,28 +35,23 @@
 
 # RetroNvim is shipped with:
 
-| Dependencies                                                                                  | Description                                          | shipped as    |
-| :-------------------------------------------------------------------------------------------- | :--------------------------------------------------- | ------------- |
-| [vcredist2022](https://scoop.sh/#/apps?q=vcredist)                                            | library required by neovim and yazi on Windows 10/11 | .dll          |
-| [neovim](https://github.com/neovim/neovim)                                                    | for mini.completion it requires version >= v0.11     | binary        |
-| [yazi](https://github.com/sxyazi/yazi)                                                        | terminal file manager                                | binary        |
-| [kanata](https://github.com/jtroo/kanata)                                                     | keyboard layout with vim-like arrow keys             | binary        |
-| [zsh-fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | zsh plugin                                           | git-submodule |
-| [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions/)                      | zsh plugin                                           | git-submodule |
-| [bookmarks-persistence.yazi](https://gitee.com/DreamMaoMao/bookmarks-persistence.yazi)        | yazi plugin                                          | git-submodule |
-| [yazi-rs.plugins](https://github.com/yazi-rs/plugins)                                         | yazi plugin (git signs + mime + smart-enter)         | git-submodule |
+| Dependencies                                       | Description                                          | shipped as |
+| :------------------------------------------------- | :--------------------------------------------------- | ---------- |
+| [vcredist2022](https://scoop.sh/#/apps?q=vcredist) | library required by neovim and yazi on Windows 10/11 | .dll       |
+| [file.exe](https://github.com/git-for-windows/git) | ope/preview inside yazi if using powershell          | binary     |
+| [neovim](https://github.com/neovim/neovim)         | for mini.completion it requires version >= v0.11     | binary     |
+| [yazi](https://github.com/sxyazi/yazi)             | terminal file manager                                | binary     |
+| [kanata](https://github.com/jtroo/kanata)          | keyboard layout with vim-like arrow keys             | binary     |
 
 ## Neovim extensions (shipped as git-submodule inside RetroNvim):
 
-| Neovim dependency                                                                             | Description                                      | only inside |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------ | ----------- |
-| [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim)                          | AI suggestions (`:SupermavenStop` to disable it) | neovim      |
-| [flash.nvim](https://github.com/folke/flash.nvim)                                             | search with labels                               |             |
-| [mason.nvim](https://github.com/williamboman/mason.nvim)                                      | LSP/linter/formatter binary installer            | neovim      |
-| [mini.nvim](https://github.com/echasnovski/mini.nvim)                                         | library of 40+ independent Lua modules           |             |
-| [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                         | required by nvim-treesitter-textobjects          |             |
-| [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) | Syntax aware text-objects                        |             |
-| [snacks.nvim](https://github.com/folke/snacks.nvim)                                           | fzf + ripgrep + indent markers + file explorer   | neovim      |
+| Neovim dependency                                                    | Description                                      | only inside |
+| -------------------------------------------------------------------- | ------------------------------------------------ | ----------- |
+| [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim) | AI suggestions (`:SupermavenStop` to disable it) | neovim      |
+| [flash.nvim](https://github.com/folke/flash.nvim)                    | search with labels                               |             |
+| [mason.nvim](https://github.com/williamboman/mason.nvim)             | LSP/linter/formatter binary installer            | neovim      |
+| [mini.nvim](https://github.com/echasnovski/mini.nvim)                | library of 40+ independent Lua modules           |             |
+| [snacks.nvim](https://github.com/folke/snacks.nvim)                  | fzf + ripgrep + indent markers + file explorer   | neovim      |
 
 ## Modules used which are part of mini.nvim extension
 
@@ -73,7 +68,6 @@
 | mini.deps        | Plugin manager                           | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-deps.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-deps.txt)        |
 | mini.diff        | Work with diff hunks                     | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-diff.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-diff.txt)        |
 | mini.extra       | Extra 'mini.nvim' functionality          | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-extra.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-extra.txt)       |
-| mini.files       | Navigate and manipulate file system      | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-files.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-files.txt)       |
 | mini.hipatterns  | Highlight patterns in text               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-hipatterns.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-hipatterns.txt)  |
 | mini.icons       | Icon provider                            | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-icons.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-icons.txt)       |
 | mini.indentscope | Visualize and work with indent scope     | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-indentscope.md) | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-indentscope.txt) |
@@ -87,6 +81,7 @@
 | mini.statusline  | Statusline                               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-statusline.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-statusline.txt)  |
 | mini.surround    | Surround actions                         | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-surround.md)    | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-surround.txt)    |
 | mini.tabline     | Tabline                                  | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-tabline.md)     | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-tabline.txt)     |
+| mini.trailspace  | Trailspace (highlight and remove)        | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-trailspace.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-trailspace.txt)  |
 
 ## Windows10 Setup
 
