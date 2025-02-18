@@ -9,12 +9,13 @@
 | [karabiner-elements](https://github.com/pqrs-org/Karabiner-Elements)                          | required by kanata on macos                                          |
 | [lazygit](https://github.com/jesseduffield/lazygit)                                           | git UI in the terminal                                               |
 | [Msys2](https://www.msys2.org/)                                                               | unix commands/shell for Windows 10/11                                |
-| [npm](https://www.npmjs.com/)                                                                 | used by mason.nvim                                                   |
+| [pixi](https://github.com/prefix-dev/pixi)                                                    | to install LSP servers for neovim                                    |
+| [pnpm](https://github.com/pnpm/pnpm)                                                          | to install LSP servers for neovim                                    |
 | [ripdrag](https://github.com/nik012003/ripdrag)                                               | drag and drop files from yazi (only supports linux by now)           |
 | [starship](https://github.com/starship/starship)                                              | zsh prompt with git support                                          |
 | [zsh](https://github.com/zsh-users/zsh)                                                       | posix compliant shell with syntax-highlighting + suggestions support |
-| [zsh-fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | zsh plugin                                                           |
-| [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions/)                      | zsh plugin                                                           |
+| [zsh-fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | zsh syntax highlighting                                              |
+| [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions/)                      | zsh autosuggest history                                              |
 | [7zip](https://7-zip.org)                                                                     | for yazi's archive manager (extract, list)                           |
 
 # YAZI DEPENDENCIES (optional):
@@ -45,13 +46,11 @@
 
 ## Neovim extensions (shipped as git-submodule inside RetroNvim):
 
-| Neovim dependency                                                    | Description                                      | only inside |
-| -------------------------------------------------------------------- | ------------------------------------------------ | ----------- |
-| [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim) | AI suggestions (`:SupermavenStop` to disable it) | neovim      |
-| [flash.nvim](https://github.com/folke/flash.nvim)                    | search with labels                               |             |
-| [mason.nvim](https://github.com/williamboman/mason.nvim)             | LSP/linter/formatter binary installer            | neovim      |
-| [mini.nvim](https://github.com/echasnovski/mini.nvim)                | library of 40+ independent Lua modules           |             |
-| [snacks.nvim](https://github.com/folke/snacks.nvim)                  | fzf + ripgrep + indent markers + file explorer   | neovim      |
+| Neovim dependency                                                    | Description                                    | only inside |
+| -------------------------------------------------------------------- | ---------------------------------------------- | ----------- |
+| [mini.nvim](https://github.com/echasnovski/mini.nvim)                | library of 40+ independent Lua modules         |             |
+| [snacks.nvim](https://github.com/folke/snacks.nvim)                  | fzf + ripgrep + indent markers + file explorer | neovim      |
+| [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim) | AI suggestions (`<leader>lz` to enable it)     | neovim      |
 
 ## Modules used which are part of mini.nvim extension
 
@@ -71,6 +70,7 @@
 | mini.hipatterns  | Highlight patterns in text               | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-hipatterns.md)  | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-hipatterns.txt)  |
 | mini.icons       | Icon provider                            | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-icons.md)       | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-icons.txt)       |
 | mini.indentscope | Visualize and work with indent scope     | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-indentscope.md) | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-indentscope.txt) |
+| mini.jump        | Jump to next/previous single character   | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-jump.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-jump.txt)        |
 | mini.misc        | Miscellaneous functions                  | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-misc.md)        | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-misc.txt)        |
 | mini.notify      | Show notifications                       | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-notify.md)      | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-notify.txt)      |
 | mini.operators   | Text edit operators                      | [README](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-operators.md)   | [Help file](https://github.com/echasnovski/mini.nvim/blob/main/doc/mini-operators.txt)   |
