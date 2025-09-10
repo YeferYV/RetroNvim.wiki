@@ -21,7 +21,7 @@
 
 - copy retronvim's init.lua and add your plugins/modification:
 
-  `cp ~/.vscode/extensions/yeferyv.retronvim/nvim/init.lua ~/.config/retronvim/init.lua`
+  `cp ~/.vscode/extensions/yeferyv.retronvim*/nvim/init.lua ~/.config/retronvim/init.lua`
 
   add to your `settings.json`:
 
@@ -63,64 +63,61 @@
 - on linux/macos
 
   ```bash
-  curl -L pixi.sh/install.sh | bash
-  pixi global install nvim git
-  curl -L https://raw.githubusercontent.com/YeferYV/RetroNvim/main/nvim/init.lua --create-dirs --output $HOME/.config/nvim/init.lua
-  ```
-
-  alternatively download retronvim's git-submodules too
-
-  ```bash
+  curl -L pixi.sh/install.sh | bash ########################################################################### then relaunch terminal
+  pixi global install git nvim lazygit
   git clone --recursive https://YeferYV/RetroNvim ~/.config/retronvim
   NVIM_APPNAME=retronvim/nvim nvim
   ```
 
-  additionally install yazi and lazygit with:
-
-  ```bash
-  pixi global install -c https://prefix.dev/rust-forge -c conda-forge yazi lazygit
-  ```
-
-- on Windows 10/11 (using powershell)(relaunch terminal after installing dependencies to update PATH)
+- on Windows 10/11 (using powershell)
 
   ```sh
-  winget install neovim.neovim.nightly git.git
-  mkdir ${env:LOCALAPPDATA}/nvim
-  curl https://raw.githubusercontent.com/YeferYV/RetroNvim/main/nvim/init.lua -outfile ${env:LOCALAPPDATA}/nvim/init.lua
+  winget install prefix-dev.pixi git.git neovim.neovim jesseduffield.lazygit microsoft.vcredist.2015+.x64 ##### then relaunch terminal
+  git clone --recursive https://YeferYV/RetroNvim $env:LOCALAPPDATA/retronvim
+  $env:NVIM_APPNAME=retronvim/nvim nvim
+  [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\bin", "user") ################# add git-bash to path
+  [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\usr\bin", "user") ############# add unix command to path
   ```
 
-  additionally install yazi, lazygit, and gcc using scoop package manager:
+### Install `C` compiler on Windows
+
+- Install msys2 `C` compiler
+
+  ```sh
+  winget install prefix-dev.pixi
+  ~/appdata/local/pixi/bin/pixi global install gcc gxx
+  ```
+
+- Install gnu `C` compiler
 
   ```sh
   set-executionpolicy remotesigned currentuser  # to allow script execution
   curl get.scoop.sh | iex                       # to install scoop
   scoop bucket add extras                       # to add more package repositories
-  scoop install lazygit yazi gcc
+  scoop install gcc
   ```
 
-  alternative way to install gcc using pixi package manager:
+- Install minGW `C` compiler
 
   ```sh
-  winget install prefix-dev.pixi
-  ~/appdata/local/pixi/bin/pixi global install m2w64-gcc                                                              # treesitter requires gcc
-  [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;$HOME\.pixi\envs\m2w64-gcc\Library\mingw-w64\bin", "user") # add gcc.exe to PATH permanently
+  winget install BrechtSanders.WinLibs.POSIX.UCRT.LLVM
+  # scoop install mingw-winlibs-llvm-ucrt
   ```
 
-  alternative way to install microsoft `C` compiler using winget package manager:
+- Install Clang `C` compiler
 
+  ```sh
+  winget install MartinStorsjo.LLVM-MinGW.UCRT
+  # pixi global install clang
+  ```
+
+- Install microsoft `C` compiler
   [gist tutorial](https://gist.github.com/robotdad/83041ccfe1bea895ffa0739192771732)
   [youtube tutorial](https://www.youtube.com/watch?v=x6OBMfLTLhA)
 
   ```sh
   winget install Microsoft.VisualStudio.2022.BuilTools --force --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools"
   [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files (x86)\Microsoft Visual Studio\2022\BuilTools\VC\Tools\MSVC\14.40.33807\bin\Hostx64\x64\cl.exe", "user") # PATH may change according to new version
-  ```
-
-  additionally add git-bash and git's unix commands to PATH permanently
-
-  ```sh
-  [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\bin", "user")
-  [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\usr\bin", "user")
   ```
 
 ### Msys2's zsh support for Windows terminal
@@ -149,11 +146,18 @@
 
 ### slow `h`, `j`, `k`, `l` workaround or wait until vscode supports [webgpu](https://github.com/microsoft/vscode/issues/221145)
 
-- add this to your `keybindings.json`, but won't restore cursor position when moving up and down,
-  neither `<number>h`,`<number>j`,`<number>k`,`<number>l`, `gh`, `gl`, `gnh`, `gph` will be supported,
-  and a extra fake space (e.g. `r<fake space>` will modify `r<end of line>`) is navigable at the end of line,
-  press `<esc>` two or more times if `h`, `j`, `k` and `l` doesn't want to use the vscode arrows keys remaps (e.g. sometimes after flash.nvim),
-  added by default on Windows 10/11
+- add this to your `keybindings.json`, but it doesn't support `<number>h`,`<number>j`,`<number>k`,`<number>l`,
+  and a extra fake space (e.g. `r<fake space>` will replace `r<end of line>`) is navigable at the end of line,
+  and doesn't support replace mode containing `hjkl` combinations
+
+  ```json
+  { "key": "h", "command": "cursorLeft",  "when": "editorTextFocus && (neovim.mode == 'normal' || vim.mode == 'Normal') && ( isLinux || isMac || isWindows)" },
+  { "key": "j", "command": "cursorDown",  "when": "editorTextFocus && (neovim.mode == 'normal' || vim.mode == 'Normal') && ( isLinux || isMac || isWindows)" },
+  { "key": "k", "command": "cursorUp",    "when": "editorTextFocus && (neovim.mode == 'normal' || vim.mode == 'Normal') && ( isLinux || isMac || isWindows)" },
+  { "key": "l", "command": "cursorRight", "when": "editorTextFocus && (neovim.mode == 'normal' || vim.mode == 'Normal') && ( isLinux || isMac || isWindows)" }
+  ```
+
+- a old workaround which supports replace mode (requires retronvim version <=0.2.0)
 
   ```json
   {
@@ -178,24 +182,15 @@
   },
   ```
 
-  a alternative/old version but doesn't support flash.nvim nor replace mode
-
-  ```
-  { "key": "h", "command": "cursorLeft", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb)" },
-  { "key": "j", "command": "cursorDown", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb )" },
-  { "key": "k", "command": "cursorUp", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb )" },
-  { "key": "l", "command": "cursorRight", "when": "editorTextFocus && neovim.mode == 'normal' && ( isLinux || isMac || isWindows || isWeb )" }
-  ```
-
 ### `gnh`, `gph` not working on Windows10
 
-- disable `cursorLeft`, `cursorDown`, `cursorUp`, `cursorRight` (which were mapped to `h`, `j`, `k`, `l` for performance on Windows10).
+- disable `cursorLeft`, `cursorDown`, `cursorUp`, `cursorRight` (which were mapped to `h`, `j`, `k`, `l` for performance on Windows10 on retronvim version <=0.2.0).
   add this to your `keybindings.json`
 
   ```json
-  { "key": "h", "command": "-cursorLeft", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
-  { "key": "j", "command": "-cursorDown", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
-  { "key": "k", "command": "-cursorUp", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
+  { "key": "h", "command": "-cursorLeft",  "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
+  { "key": "j", "command": "-cursorDown",  "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
+  { "key": "k", "command": "-cursorUp",    "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" },
   { "key": "l", "command": "-cursorRight", "when": "editorTextFocus && neovim.mode == 'normal' && ( isWindows || isWeb )" }
   ```
 
