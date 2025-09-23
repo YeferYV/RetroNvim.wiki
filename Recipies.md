@@ -146,7 +146,38 @@
 
 ### slow `h`, `j`, `k`, `l` workaround or wait until vscode supports [webgpu](https://github.com/microsoft/vscode/issues/221145)
 
-- add this to your `keybindings.json`, but it doesn't support `<number>h`,`<number>j`,`<number>k`,`<number>l`,
+- fix input latency/lag using GPU
+  https://wiki.archlinux.org/title/AMDGPU
+  https://wiki.archlinux.org/title/NVIDIA
+  https://wiki.archlinux.org/title/Intel_graphics
+  https://wiki.archlinux.org/title/PRIME
+
+  ```bash
+  pacman -S vulkan-intel vulkan-radeon amdvlk nvidia-utils # vulkan drivers
+  pacman -S mesa                                           # opengl drivers
+  pacman -S radeontop                                      # to view GPU usage
+  DRI_PRIME=1 windsurf                                     # to enable GPU
+  windsurf --status                                        # is opengl/vulkan enabled?
+  ```
+
+- to view input latency https://github.com/microsoft/vscode/wiki/performance-issues
+  `ctrl+shift+p` > `Developer: Toggle Developer Tools` > `performance`
+
+- alternatively disable GPU rendering
+
+  ```bash
+  windsurf --disable-gpu
+  windsurf --status
+  ```
+
+- alternative use `zed`
+
+  ```bash
+  pacman -S vulkan-intel
+  pixi g install zed
+  ```
+
+- alternatively add this to your `keybindings.json`, but it doesn't support `<number>h`,`<number>j`,`<number>k`,`<number>l`,
   and a extra fake space (e.g. `r<fake space>` will replace `r<end of line>`) is navigable at the end of line,
   and doesn't support replace mode containing `hjkl` combinations
 
