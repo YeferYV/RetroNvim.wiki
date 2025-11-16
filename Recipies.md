@@ -65,7 +65,7 @@
   ```bash
   curl -L pixi.sh/install.sh | bash ########################################################################### then relaunch terminal
   pixi global install git nvim lazygit
-  git clone --recursive https://YeferYV/RetroNvim ~/.config/retronvim
+  git clone --recursive https://github.com/yeferyv/retronvim ~/.config/retronvim
   NVIM_APPNAME=retronvim/nvim nvim
   ```
 
@@ -73,7 +73,7 @@
 
   ```sh
   winget install prefix-dev.pixi git.git neovim.neovim jesseduffield.lazygit microsoft.vcredist.2015+.x64 ##### then relaunch terminal
-  git clone --recursive https://YeferYV/RetroNvim $env:LOCALAPPDATA/retronvim
+  git clone --recursive https://github.com/yeferyv/retronvim $env:LOCALAPPDATA/retronvim
   $env:NVIM_APPNAME=retronvim/nvim nvim
   [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\bin", "user") ################# add git-bash to path
   [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\usr\bin", "user") ############# add unix command to path
@@ -275,23 +275,11 @@
 - [spotify web player hotkeys](https://chromewebstore.google.com/detail/spotify-web-player-hotkey/pdcbjjmgfakcbbchppeemlfpfgkdmjji)
   spotify player shortcuts from anywhere
 
-- [youtube-anywhere-remote](https://chromewebstore.google.com/detail/youtube-anywhere-remote/hjimacdiplfkaobglkdgkmhlamjjlnik)
-  youtube player shortcuts from anywhere
-
 - [video transformer](https://chromewebstore.google.com/detail/video-transformer/cafdfogfbjpgdmppmdchgcggdepfbndo)
   youtube zoom
 
-- [Webplayer Hotkeys](https://chromewebstore.google.com/detail/webplayer-hotkeys-shortcu/ikmkicnmahfdilneilgibeppbnolgkaf)
-  play/pause/next/prev youtube/spotify remotely
-
-- [Easy control](https://chromewebstore.google.com/detail/east-control/oanebiaiakkpfipgnkpmcpkjfnclbgfi)
-  play/pause/rewind/volume youtube/spotify remotely
-
 - [Video Speed Controller](https://chromewebstore.google.com/detail/video-speed-controller/nffaoalbilbmmfgbnbgppjihopabppdk)
   increase/decrease video speed until 5x
-
-- [Improve Youtube](https://chromewebstore.google.com/detail/improve-youtube-%F0%9F%8E%A7-for-yo/bnomihfieiccainjcjblhegjgglakjdd)
-  remap youtube shortcuts
 
 - [daily.dev](https://chromewebstore.google.com/detail/dailydev-the-homepage-dev/jlmpjdjjbgclbocgajdjefcidcncaied)
   dev news when opening a new tab
@@ -313,6 +301,12 @@
 
 - [Search Results Preview](https://chromewebstore.google.com/detail/search-result-previews/cedcejfiniojnlhlfhcppenochinijfo)
   preview pages on google results
+
+- [Youtube Playlist Duration Bar](https://chromewebstore.google.com/detail/youtube-playlist-duration/klbacnllhiilbiiedcbgfafmnedldgeg)
+  show playlist duration
+
+- [Youtube Playlist guru](https://chromewebstore.google.com/detail/youtube-playlist-guru-sea/gobbhahdkkhjkboipabjjoaejakcdjhe)
+  show playlist duration
 
 - [Tempermokey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo)
   to install:
