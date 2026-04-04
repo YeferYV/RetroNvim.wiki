@@ -20,63 +20,28 @@
 ### add your-cool-plugin
 
 - copy retronvim's init.lua and add your plugins/modification:
-
   `cp ~/.vscode/extensions/yeferyv.retronvim*/nvim/init.lua ~/.config/retronvim/init.lua`
-
-  add to your `settings.json`:
-
-  `"vscode-neovim.neovimInitVimPaths.linux": "$HOME/.config/retronvim/init.lua"`
-
-  open (to test/debug) with:
-
   `NVIM_APPNAME=retronvim nvim`
 
-- example install [vscode-multiple-cursor](https://github.com/vscode-neovim/vscode-multi-cursor.nvim)
+- example install [minuet-ai](https://github.com/milanglacier/minuet-ai.nvim)
 
   add to your `init.lua`:
 
   ```lua
-  add('https://github.com/vscode-neovim/vscode-multi-cursor.nvim')
-  require('vscode-multi-cursor').setup()
+  vim.pack.add({ { src = 'https://github.com/milanglacier/minuet-ai.nvim', version = "v0.9.0" } })
 
-  map('n', 'gb', 'mciw*<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor (select and find)" })
-  map('n', 'gB', 'mcgfn<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor (find selected)" })
-  map('n', 'go', 'mciwj<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor down" })
-  map('n', 'gO', 'mciwk<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor up" })
-  map('x', 'gb', 'mc*<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor (select and find)" })
-  map('x', 'gB', 'mc*<cmd>nohl<cr>', { remap = true, desc = "add virtual cursor (find selected)" })
-  map('x', 'go', 'omcj<cmd>nohl<cr>', { remap = true, desc = "visual selected to virtual cursor (ctrl+left=prevword)" })
-  map('x', 'gO', 'omck<cmd>nohl<cr>', { remap = true, desc = "visual selected to virtual cursor (ctrl+right=nextword)" })
-  map(
-    { "n" },
-    "gW",
-    function()
-      vim.cmd [[ call feedkeys('viimi') ]]
-      vim.defer_fn(function() vscode.action("cursorWordEndRightSelect") end, 100)
-    end,
-    { desc = "word-column multicursor (vscode only)" }
-  )
-  ```
-
-### install only RetroNvim's neovim
-
-- on linux/macos
-
-  ```bash
-  curl -L pixi.sh/install.sh | bash ########################################################################### then relaunch terminal
-  pixi global install git nvim lazygit
-  git clone --recursive https://github.com/yeferyv/retronvim ~/.config/retronvim
-  NVIM_APPNAME=retronvim/nvim nvim
-  ```
-
-- on Windows 10/11 (using powershell)
-
-  ```sh
-  winget install prefix-dev.pixi git.git neovim.neovim jesseduffield.lazygit microsoft.vcredist.2015+.x64 ##### then relaunch terminal
-  git clone --recursive https://github.com/yeferyv/retronvim $env:LOCALAPPDATA/retronvim
-  $env:NVIM_APPNAME=retronvim/nvim nvim
-  [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\bin", "user") ################# add git-bash to path
-  [Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\Program Files\Git\usr\bin", "user") ############# add unix command to path
+  -- export GEMINI_API_KEY="your-api-key"
+  require('minuet').setup {
+    debounce = 100,
+    provider = 'gemini', -- openai openai_compatible openai_fim_compatible cloude codestral
+    lsp = {
+      enabled_ft = { '*' },
+      inline_completion = {
+        enable = true,
+        enabled_auto_trigger_ft = { '*' },
+      },
+    },
+  }
   ```
 
 ### Install `C` compiler on Windows
@@ -92,7 +57,7 @@
 
   ```sh
   set-executionpolicy remotesigned currentuser  # to allow script execution
-  curl get.scoop.sh | iex                       # to install scoop
+  curl.exe get.scoop.sh | iex                   # to install scoop
   scoop bucket add extras                       # to add more package repositories
   scoop install gcc
   ```
@@ -141,8 +106,6 @@
   ```
 
 - tip: `ctrl + shift + m` to enter marks-mode (tmux-like copy mode)
-
-- `alt+o` (keymap to open yazi) outputs string sequences on yazi `v0.2.5` but not in `<= v0.2.4` only in Msys2's zsh
 
 ### slow `h`, `j`, `k`, `l` workaround or wait until vscode supports [webgpu](https://github.com/microsoft/vscode/issues/221145)
 
