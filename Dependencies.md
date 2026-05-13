@@ -1,41 +1,39 @@
 # OPTIONAL DEPENDENCIES: (open whichkey to install them)
 
-| Dependencies                                                | Description                                                                                                      |
-| :---------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| [`homebrew`](https://brew.sh)                               | macos package manager                                                                                            |
-| [`nix`](https://nixos.org/)                                 | linux package manager (opengl programs like mpv or wezterm not supported use instead apt or pacman or appimages) |
-| [`scoop`](https://scoop.sh)                                 | windows package manager                                                                                          |
-| [`devour`](https://github.com/salman-abedin/devour)         | hides your current window before launching an external program and unhides it after quitting (linux x11 only)    |
-| [`Msys2`](https://www.msys2.org/)                           | unix commands/shell for Windows 10/11                                                                            |
-| [`zsh`](https://github.com/zsh-users/zsh)                   | posix compliant shell with syntax-highlighting + suggestions support                                             |
-| [`ffmpeg`](https://github.com/FFmpeg/FFmpeg)                | video previewer                                                                                                  |
-| [`mpv`](https://github.com/mpv-player/mpv)                  | video/image player (or use vscode player or chrome player) (mpv.appimage doesn't support mpris.so for playerctl) |
-| [`poppler`](https://gitlab.freedesktop.org/poppler/poppler) | yazi pdf previewer                                                                                               |
-| [`wezterm`](https://github.com/wezterm/wezterm)             | terminal with image and multiplexer (tmux-like) support                                                          |
-| [`zathura`](https://github.com/pwmt/zathura)                | pdf viewer (linux only) (or use [vscode-pdf](https://github.com/tomoki1207/vscode-pdfviewer) or chrome)          |
+| Dependencies                                                  | Description                                                                                                      |
+| :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------- |
+| [`ffmpeg`](https://github.com/FFmpeg/FFmpeg)                  | video previewer                                                                                                  |
+| [`karabiner`](https://github.com/pqrs-org/Karabiner-Elements) | required by kanata on macos                                                                                      |
+| [`nix`](https://nixos.org/)                                   | linux package manager (opengl programs like mpv or wezterm not supported use instead apt or pacman or appimages) |
+| [`poppler`](https://gitlab.freedesktop.org/poppler/poppler)   | yazi pdf previewer                                                                                               |
+| [`scoop`](https://scoop.sh)                                   | windows package manager                                                                                          |
+| [`vlc`](https://github.com/videolan/vlc)                      | video/image/music player with global keybindings like playerctl (or use vscode player or chrome player)          |
+| [`wezterm`](https://github.com/wezterm/wezterm)               | terminal with image and multiplexer (tmux-like) support                                                          |
+| [`zathura`](https://github.com/pwmt/zathura)                  | pdf viewer (linux only) (or use [vscode-pdf](https://github.com/tomoki1207/vscode-pdfviewer) or chrome)          |
 
 # RetroNvim is shipped with:
 
-| Dependencies                                                                                                           | Description                                                 | shipped as     |
-| :--------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------- | -------------- |
-| [`vcredist2022`](https://scoop.sh/#/apps?q=vcredist)                                                                   | library required by neovim and yazi on Windows 10/11        | .dll           |
-| [`file.exe`](https://github.com/git-for-windows/git)                                                                   | ope/preview inside yazi if using powershell                 | binary         |
-| [`neovim`](https://neovim.io),                                                                                         | for mini.completion it requires version >= v0.11            | binary         |
-| [`kanata`](https://github.com/jtroo/kanata),                                                                           | create keybinding (e.g. space + key)                        | binary         |
-| [`pixi`](https://github.com/prefix-dev/pixi),                                                                          | to install LSP servers for neovim                           | binary         |
-| [`bat`](https://github.com/sharkdp/bat),                                                                               | to preview fullscreen yazi files                            | binary         |
-| [`eza`](https://github.com/eza-community/eza),                                                                         | `ls` with icons                                             | binary         |
-| [`fzf`](https://github.com/junegunn/fzf)                                                                               | search files inside yazi and search history in zsh          | binary         |
-| [`git`](https://github.com/git-for-windows/git)                                                                        | required if you want to install retronvim from source       | binary         |
-| [`lazygit`](https://github.com/jesseduffield/lazygit),                                                                 | git UI in the terminal                                      | binary         |
-| [`less`](https://github.com/jftuga/less-Windows)                                                                       | required by bat to be able to scroll                        | binary         |
-| [`ripgrep`](https://github.com/BurntSushi/ripgrep),                                                                    | search file content using regex pattern for neovim and yazi | binary         |
-| [`starship`](https://github.com/starship/starship),                                                                    | zsh prompt with git support                                 | binary         |
-| [`yazi`](https://github.com/sxyazi/yazi),                                                                              | terminal file manager                                       | binary         |
-| [`7zip`](https://github.com/ip7z/7zip) binaries                                                                        | for yazi's archive manager (extract, list)                  | binary         |
-| [`zsh-autosuggestions`](https://github.com/zsh-users/zsh-autosuggestions),                                             | zsh autosuggest history                                     | git-submodules |
-| [`zsh-fast-syntax-highlighting`](https://github.com/zdharma-continuum/fast-syntax-highlighting) as git-submodules; and | zsh syntax highlighting                                     | git-submodules |
-| [`firacode_nerd_font`](https://github.com/ryanoasis/nerd-fonts)                                                        | font ligatures + yazi icons + neovim icons                  | .ttf           |
+| Dependencies                                                    | Description                                                          | shipped as |
+| :-------------------------------------------------------------- | :------------------------------------------------------------------- | ---------- |
+| [`bat`](https://github.com/sharkdp/bat),                        | to preview fullscreen yazi files                                     | binary     |
+| [`eza`](https://github.com/eza-community/eza),                  | `ls` with icons                                                      | binary     |
+| [`firacode_nerd_font`](https://github.com/ryanoasis/nerd-fonts) | font ligatures + yazi icons + neovim icons                           |            |
+| [`fd`](https://github.com/sharkdp/fd)                           | search files inside neovim explorer                                  | binary     |
+| [`fzf`](https://github.com/junegunn/fzf)                        | search files inside yazi and search history in zsh                   | binary     |
+| [`git`](https://github.com/git-for-windows/git)                 | required if you want to install retronvim from source                | binary     |
+| [`kanata`](https://github.com/jtroo/kanata),                    | create keybinding (e.g. space + key)                                 | binary     |
+| [`lazygit`](https://github.com/jesseduffield/lazygit),          | git UI in the terminal                                               | binary     |
+| [`less`](https://github.com/jftuga/less-Windows)                | required by bat to be able to scroll                                 | binary     |
+| [`msys2`](https://www.msys2.org/)                               | unix commands/shell for Windows 10/11                                |            |
+| [`neovim`](https://neovim.io),                                  | terminal IDE                                                         | binary     |
+| [`pixi`](https://github.com/prefix-dev/pixi),                   | to install LSP servers for neovim                                    | binary     |
+| [`ripgrep`](https://github.com/BurntSushi/ripgrep),             | search file content using regex pattern for neovim and yazi          | binary     |
+| [`starship`](https://github.com/starship/starship),             | zsh prompt with git support                                          | binary     |
+| [`yazi`](https://github.com/sxyazi/yazi),                       | terminal file manager                                                | binary     |
+| [`zerobrew`](https://github.com/lucasgelfond/zerobrew)          | macos package manager                                                | binary     |
+| [`zsh`](https://github.com/zsh-users/zsh)                       | posix compliant shell with syntax-highlighting + suggestions support | binary     |
+| [`zsh-patina`](https://github.com/michel-kraemer/zsh-patina)    | zsh syntax highlighting                                              | binary     |
+| [`7zip`](https://github.com/ip7z/7zip) binaries                 | for yazi's archive manager (extract, list)                           | binary     |
 
 ## Neovim extensions (shipped as git-submodule inside RetroNvim):
 
@@ -43,14 +41,16 @@
 | ----------------------------------------------------- | ---------------------------------------------- | ----------- |
 | [mini.nvim](https://github.com/echasnovski/mini.nvim) | library of 40+ independent Lua modules         |             |
 | [snacks.nvim](https://github.com/folke/snacks.nvim)   | fzf + ripgrep + indent markers + file explorer | neovim      |
+| [`flash.nvim`](https://github.com/folke/flash.nvim)   | search with labels                             |             |
 
 ## Neovim extensions (optional)(open whichkey to install them):
 
-| Neovim dependency                                             | Description                                                         | only inside |
-| ------------------------------------------------------------- | ------------------------------------------------------------------- | ----------- |
-| [copilot-lsp](https://github.com/copilotlsp-nvim/copilot-lsp) | copilot-nes which is free and unlimited (`<leader>lz` to enable it) | neovim      |
-| [sidekick.nvim](https://github.com/folke/sidekick.nvim)       | gemini cli which is free and unlimited (`<leader>lz` to enable it)  | neovim      |
-| [neocodeium](https://github.com/monkoose/neocodeium)          | free and unlimited copilot/windsurf/AI (`<leader>lw` to enable it)  | neovim      |
+| Neovim dependency                                                      | Description                                           | only inside |
+| ---------------------------------------------------------------------- | ----------------------------------------------------- | ----------- |
+| [`copilot`](https://github.com/github/copilot-language-server-release) | inline AI suggestions                                 | neovim      |
+| [`neocodeium`](https://github.com/monkoose/neocodeium)                 | free copilot                                          | neovim      |
+| [`sidekick.nvim`](https://github.com/folke/sidekick.nvim)              | free copilot nes + agents integration like gemini-cli | neovim      |
+| [`supermaven`](https://github.com/supermaven-inc/supermaven-nvim)      | free copilot                                          | neovim      |
 
 ## Modules used which are part of `mini.nvim` extension
 
@@ -104,7 +104,7 @@
 
 ## Linux Setup
 
--> open `whichkey` > `+Install dependencies` > `install nixpkgs (Linux)`
+-> open `whichkey` > `+Install dependencies` > `install nix-env (Linux)`
 
 -> relaunch vscode
 
@@ -112,7 +112,7 @@
 
 ## MacOS Setup
 
--> open `whichkey` > `+Install dependencies` > `install brew karabiner (MacOS)`
+-> open `whichkey` > `+Install dependencies` > `install karabiner (MacOS)`
 
 -> relaunch vscode
 
